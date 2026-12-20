@@ -12,6 +12,17 @@
 <meta property="og:image" content="logos/la-voz-del-bajio-negro.png">
 <meta name="theme-color" content="#013A26">
 <link rel="icon" href="logos/icono-la-negro.png">
+<!-- Google Analytics 4: cuenta visitas. Sin cookies hasta que la persona acepta el aviso (modo de consentimiento). -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XEJ7C9FF7K"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){
+  var ok=null;try{ok=localStorage.getItem("lvb-cookies");}catch(e){}
+  gtag("consent","default",{analytics_storage:ok==="si"?"granted":"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+  gtag("js",new Date());
+  gtag("config","G-XEJ7C9FF7K",{send_page_view:false});
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@500;600;700;800&family=Permanent+Marker&family=Special+Elite&display=swap">
@@ -333,6 +344,17 @@ body[data-seccion="erratas"] .meta{color:var(--tinta-fe)}
   .aviso-muestra b{display:none}
   .secciones a{letter-spacing:.02em}
 }
+/* Aviso de cookies: discreto, abajo, línea fina en degradado */
+.aviso-cookies{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.aviso-cookies::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--grad-linea)}
+.aviso-cookies .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:14px}
+.aviso-cookies p{font:500 13px/1.5 var(--texto);color:#3E4A40;max-width:70ch}
+.aviso-cookies .botones{display:flex;gap:18px;align-items:center}
+.aviso-cookies button{border:0;background:none;cursor:pointer;font:700 12px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;padding:10px 0}
+.aviso-cookies .aceptar{background:var(--grad-sol);color:var(--negro);padding:11px 20px;border-radius:999px}
+.aviso-cookies .rechazar{color:#7A827C}
+.aviso-cookies .rechazar:hover{color:var(--negro)}
+.pie-sitio .legal button{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -390,7 +412,7 @@ body[data-seccion="erratas"] .meta{color:var(--tinta-fe)}
         <li><a id="pie-instagram" href="#" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </div>
-    <p class="legal">© <span id="anio">2026</span> La Voz del Bajío. La Fe de Erratas es sátira y no es noticia. Las columnas de La Opinión son responsabilidad de sus autores.</p>
+    <p class="legal">© <span id="anio">2026</span> La Voz del Bajío. La Fe de Erratas es sátira y no es noticia. Las columnas de La Opinión son responsabilidad de sus autores. <button type="button" id="abrir-cookies">Preferencias de cookies</button></p>
   </div>
 </footer>
 
@@ -734,6 +756,40 @@ document.addEventListener("click",function(ev){
 });
 window.addEventListener("hashchange",render);
 render();
+})();
+</script>
+
+<div class="aviso-cookies" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <div class="wrap">
+    <p>Usamos cookies de Google Analytics solo para contar cuántas personas nos leen y qué notas interesan más. No vendemos tus datos.</p>
+    <div class="botones">
+      <button type="button" class="rechazar" data-cookies="no">Ahora no</button>
+      <button type="button" class="aceptar" data-cookies="si">Aceptar</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ---------- visitas (Google Analytics) ---------- */
+(function(){
+  /* La página cambia de sección con #: cada cambio se cuenta como una página distinta (/noticias, /nota-…) */
+  function vista(){
+    var h=location.hash.slice(1)||"noticias";
+    gtag("event","page_view",{page_location:location.origin+"/"+h,page_path:"/"+h,page_title:document.title});
+  }
+  window.addEventListener("hashchange",vista);
+  vista();
+
+  var aviso=document.getElementById("aviso-cookies"),ok=null;
+  try{ok=localStorage.getItem("lvb-cookies");}catch(e){}
+  if(ok!=="si"&&ok!=="no") aviso.hidden=false;
+  aviso.addEventListener("click",function(ev){
+    var b=ev.target.closest("[data-cookies]"); if(!b) return;
+    var v=b.getAttribute("data-cookies");
+    try{localStorage.setItem("lvb-cookies",v);}catch(e){}
+    gtag("consent","update",{analytics_storage:v==="si"?"granted":"denied"});
+    aviso.hidden=true;
+  });
+  document.getElementById("abrir-cookies").addEventListener("click",function(){aviso.hidden=false;});
 })();
 </script>
 </body>
