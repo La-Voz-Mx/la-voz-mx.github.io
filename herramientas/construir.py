@@ -77,6 +77,19 @@ def cuerpo(texto):
     return bloques
 
 
+def etiquetas(v):
+    """Lista de etiquetas sin repetir. Acepta lista (Pages CMS) o texto separado por comas."""
+    if isinstance(v, str):
+        v = v.split(",")
+    vistas, salida = set(), []
+    for e in v or []:
+        e = re.sub(r"\s+", " ", str(e or "")).strip().lstrip("#").strip()
+        if e and e.lower() not in vistas:
+            vistas.add(e.lower())
+            salida.append(e)
+    return salida
+
+
 def limpiar(d, claves):
     return {k: d[k] for k in claves if k in d and d[k] not in (None, "", [])}
 
@@ -101,7 +114,7 @@ def main():
         if not requerido("la nota", slug, d, ["titulo", "fecha"]):
             continue
         n = limpiar(d, ["muestra", "principal", "categoria", "ciudad", "titulo", "resumen", "pie", "firma"])
-        n.update(slug=slug, fecha=fecha(d.get("fecha")), foto=ruta_media(d.get("foto")), cuerpo=cuerpo(d.get("cuerpo")))
+        n.update(slug=slug, fecha=fecha(d.get("fecha")), foto=ruta_media(d.get("foto")), cuerpo=cuerpo(d.get("cuerpo")), etiquetas=etiquetas(d.get("etiquetas")))
         noticias.append(n)
 
     columnistas = []
@@ -122,7 +135,7 @@ def main():
         if autor not in validos:
             avisos.append(f"La columna '{slug}' apunta a un columnista que no existe o está oculto ({d.get('autor')})")
         c = limpiar(d, ["muestra", "titulo", "cita", "clave"])
-        c.update(slug=slug, autor=autor, fecha=fecha(d.get("fecha")), cuerpo=cuerpo(d.get("cuerpo")))
+        c.update(slug=slug, autor=autor, fecha=fecha(d.get("fecha")), cuerpo=cuerpo(d.get("cuerpo")), etiquetas=etiquetas(d.get("etiquetas")))
         columnas.append(c)
 
     erratas = []
@@ -130,7 +143,7 @@ def main():
         if not requerido("la sátira", slug, d, ["titulo", "fecha", "tipo"]):
             continue
         e = limpiar(d, ["muestra", "tipo", "destacada", "titulo", "dondeDice", "debeDecir", "resaltar", "nota", "texto"])
-        e.update(slug=slug, fecha=fecha(d.get("fecha")))
+        e.update(slug=slug, fecha=fecha(d.get("fecha")), etiquetas=etiquetas(d.get("etiquetas")))
         if d.get("foto"):
             e["foto"] = ruta_media(d["foto"])
         if d.get("lista"):
