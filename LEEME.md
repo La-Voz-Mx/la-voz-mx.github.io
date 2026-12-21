@@ -19,6 +19,11 @@ No hay que tocar código.
    - Si es una nota real, desactiva **Es contenido de muestra**.
 5. Pulsa **Guardar** (Save). Listo.
 
+### Etiquetas (para el buscador)
+- Cada nota, columna o sátira tiene el campo **Etiquetas**. Pon unas 5, una por renglón: personas involucradas, municipio, estado, tema o acontecimiento (por ejemplo: *Libia Dennise García*, *León*, *Guanajuato*, *Paquete Fiscal 2027*).
+- Escribe cada etiqueta siempre igual (mismos nombres y acentos) para que el buscador junte todas las notas del tema.
+- En la página, el buscador está debajo del menú: se elige la sección (Todo, Noticias, La Opinión, La Fe de Erratas) y se escribe la etiqueta. Las etiquetas también aparecen al final de cada nota y se pueden tocar.
+
 ### Bajar una nota
 - **Para quitarla sin perderla:** ábrela, activa **Ocultar del sitio** y guarda. Para volver a mostrarla, desactívalo.
 - **Para borrarla para siempre:** en la lista de Noticias usa el botón de borrar (Delete) de esa nota.

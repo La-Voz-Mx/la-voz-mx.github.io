@@ -65,6 +65,11 @@ content:
         label: Texto de la nota
         type: text
         description: "Separa los párrafos con una línea en blanco. Para un subtítulo, empieza la línea con ## "
+      - name: etiquetas
+        label: Etiquetas
+        type: string
+        list: true
+        description: "Unas 5 etiquetas para el buscador: personas involucradas, municipio, estado, tema o acontecimiento. Una por renglón."
       - name: muestra
         label: Es contenido de muestra
         type: boolean
@@ -118,6 +123,11 @@ content:
         label: Texto de la columna
         type: text
         description: "Separa los párrafos con una línea en blanco. Para un subtítulo, empieza la línea con ## "
+      - name: etiquetas
+        label: Etiquetas
+        type: string
+        list: true
+        description: "Unas 5 etiquetas para el buscador: personas involucradas, municipio, estado, tema o acontecimiento. Una por renglón."
       - name: muestra
         label: Es contenido de muestra
         type: boolean
@@ -234,6 +244,11 @@ content:
         label: Texto de la publicación
         type: text
         description: "En el Meme es el texto de la banda. En las demás, el texto que acompaña la pieza."
+      - name: etiquetas
+        label: Etiquetas
+        type: string
+        list: true
+        description: "Unas 5 etiquetas para el buscador: personas involucradas, municipio, estado, tema o acontecimiento. Una por renglón."
       - name: muestra
         label: Es contenido de muestra
         type: boolean

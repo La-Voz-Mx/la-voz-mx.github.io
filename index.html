@@ -344,6 +344,52 @@ body[data-seccion="erratas"] .meta{color:var(--tinta-fe)}
   .aviso-muestra b{display:none}
   .secciones a{letter-spacing:.02em}
 }
+/* ---------- BUSCADOR POR ETIQUETAS ---------- */
+.buscador{background:var(--blanco);border-bottom:1px solid #E4E8E4}
+.buscador form{max-width:1180px;margin:0 auto;padding:10px var(--gutter-r) 10px var(--gutter-l);display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
+.areas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:-12px;max-width:calc(100% + 12px)}
+.areas::-webkit-scrollbar{display:none}
+.area{border:0;background:none;padding:9px 12px;border-radius:999px;font:700 11px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:#7A827C;cursor:pointer;white-space:nowrap;transition:color .15s}
+.area:hover{color:var(--negro)}
+.area[aria-pressed="true"]{background:var(--grad-sol);color:var(--negro)}
+.linea-busca{flex:1 1 300px;display:flex;align-items:center;min-width:0;max-width:440px;margin-left:auto}
+.campo{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 13px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#EEF1EE,#EEF1EE) padding-box,linear-gradient(#EEF1EE,#EEF1EE) border-box;transition:background .2s}
+.campo:hover{background:linear-gradient(#E7EBE7,#E7EBE7) padding-box,linear-gradient(#E7EBE7,#E7EBE7) border-box}
+.campo:focus-within{background:linear-gradient(#fff,#fff) padding-box,var(--grad-linea) border-box}
+.campo svg{width:17px;height:17px;flex:none;fill:none;stroke:#6B746D;stroke-width:2.2;stroke-linecap:round}
+.campo input{flex:1;min-width:0;border:0;background:none;font:500 14px/1.2 var(--texto);color:var(--negro);padding:0;height:100%;outline:none;-webkit-appearance:none;appearance:none}
+.campo input::placeholder{color:#8C948E}
+.campo input::-webkit-search-cancel-button{-webkit-appearance:none}
+.busqueda{padding-block:clamp(28px,4vw,44px) 72px}
+.busqueda h1{font-size:clamp(30px,5vw,48px)}
+.busqueda .cuenta{font:600 14px/1.5 var(--texto);color:#5A625C;margin-top:10px}
+.res-lista{margin-top:28px;max-width:900px}
+.res-item{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;padding-block:22px;border-top:1px solid #E4E8E4}
+.res-item.sin-img{grid-template-columns:minmax(0,1fr)}
+.res-img{position:relative;display:block;aspect-ratio:3/2;border-radius:10px;overflow:hidden}
+.res-item .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 12px/1.2 var(--texto);color:#5A625C}
+.res-area{font:700 11px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--negro)}
+.res-area::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--grad-sol);margin-right:7px;vertical-align:1px}
+.res-area[data-a="opinion"]::before{background:var(--tinta)}
+.res-area[data-a="erratas"]::before{background:var(--rojo)}
+.res-item h3{font-size:clamp(20px,2.4vw,26px);margin-top:10px}
+.res-item h3 a{text-decoration:none}
+.res-item h3 a:hover{background:linear-gradient(transparent 70%,#D4FF3A 70%,#00F80A 100%)}
+.res-resumen{font-size:15px;line-height:1.55;color:#1b1f1c;margin-top:8px;max-width:60ch}
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px;align-items:center}
+.etiquetas .lbl{font:700 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:#7A827C;margin-right:4px}
+.etiqueta{display:inline-block;font:600 12px/1 var(--texto);color:#3E4A40;text-decoration:none;padding:7px 11px;border-radius:999px;background:rgba(62,74,64,.07);transition:background .15s,color .15s}
+.etiqueta::before{content:"#";color:#9AA39C;margin-right:1px}
+.etiqueta:hover{background:rgba(62,74,64,.14);color:var(--negro)}
+.etiqueta.hit{background:var(--grad-sol);color:var(--negro)}
+.etiqueta.hit::before{color:inherit}
+.lectura .etiquetas{margin-top:36px;padding-top:20px;border-top:1px solid #E4E8E4}
+.populares{margin-top:22px}
+@media (max-width:560px){
+  .res-item{grid-template-columns:96px minmax(0,1fr);gap:14px}
+  .res-resumen{display:none}
+}
+
 /* Aviso de cookies: discreto, abajo, línea fina en degradado */
 .aviso-cookies{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .aviso-cookies::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--grad-linea)}
@@ -388,6 +434,26 @@ body[data-seccion="erratas"] .meta{color:var(--tinta-fe)}
     <li><a href="#erratas" data-s="erratas">La Fe de Erratas</a></li>
   </ul>
 </nav>
+
+<div class="buscador">
+  <form id="form-buscar" role="search" autocomplete="off">
+    <div class="areas" role="group" aria-label="Filtrar por sección">
+      <button type="button" class="area" data-area="todo" aria-pressed="true">Todo</button>
+      <button type="button" class="area" data-area="noticias" aria-pressed="false">Noticias</button>
+      <button type="button" class="area" data-area="opinion" aria-pressed="false">La Opinión</button>
+      <button type="button" class="area" data-area="erratas" aria-pressed="false">La Fe de Erratas</button>
+    </div>
+    <div class="linea-busca">
+    <label class="campo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+      <span class="sr">Buscar por etiqueta</span>
+      <input type="search" id="q-etiqueta" name="etiqueta" list="lista-etiquetas" placeholder="Buscar etiqueta…" enterkeyhint="search">
+    </label>
+    <button type="submit" class="sr">Buscar</button>
+    </div>
+    <datalist id="lista-etiquetas"></datalist>
+  </form>
+</div>
 
 <main id="vista" tabindex="-1"></main>
 
@@ -460,6 +526,25 @@ var autores=D.columnistas||[];
 function autorDe(slug){for(var i=0;i<autores.length;i++) if(autores[i].slug===slug) return autores[i]; return null;}
 function buscar(lista,slug){for(var i=0;i<lista.length;i++) if(lista[i].slug===slug) return lista[i]; return null;}
 
+/* ---------- etiquetas ---------- */
+var AREAS={todo:"Todo",noticias:"Noticias",opinion:"La Opinión",erratas:"La Fe de Erratas"};
+function norm(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();}
+function hrefEtiqueta(t){return "#buscar?etiqueta="+encodeURIComponent(t);}
+var todas=[]
+  .concat(noticias.map(function(x){return {a:"noticias",x:x};}))
+  .concat(columnas.map(function(x){return {a:"opinion",x:x};}))
+  .concat(erratas.map(function(x){return {a:"erratas",x:x};}));
+var conteo={},nombreEtq={};
+todas.forEach(function(it){(it.x.etiquetas||[]).forEach(function(t){var k=norm(t);conteo[k]=(conteo[k]||0)+1;if(!nombreEtq[k]) nombreEtq[k]=t;});});
+var populares=Object.keys(conteo).sort(function(a,b){return conteo[b]-conteo[a]||a.localeCompare(b);}).map(function(k){return nombreEtq[k];});
+function etiquetasHTML(lista,terminos,conTitulo){
+  if(!lista||!lista.length) return "";
+  return '<div class="etiquetas">'+(conTitulo?'<span class="lbl">Etiquetas</span>':"")+lista.map(function(t){
+    var n=norm(t),hit=(terminos||[]).some(function(q){return q&&n.indexOf(q)>-1;});
+    return '<a class="etiqueta'+(hit?" hit":"")+'" href="'+esc(hrefEtiqueta(t))+'">'+esc(t)+'</a>';
+  }).join("")+'</div>';
+}
+
 /* ---------- rutas: #noticias · #nota-x · #opinion · #opinion-autor · #columna-x · #erratas · #satira-x ---------- */
 function ruta(){
   var h=""; try{h=decodeURIComponent(location.hash.slice(1));}catch(e){h=location.hash.slice(1);}
@@ -471,6 +556,11 @@ function ruta(){
   if(h.indexOf("columna-")===0) return {v:"columna",s:"opinion",slug:h.slice(8),key:h};
   if(h==="erratas") return {v:"erratas",s:"erratas",key:h};
   if(h.indexOf("satira-")===0) return {v:"satira",s:"erratas",slug:h.slice(7),key:h};
+  if(h==="buscar"||h.indexOf("buscar?")===0){
+    var crudo=location.hash.slice(1).replace(/^\/+/,""),p={};
+    crudo.slice(7).split("&").forEach(function(par){var i=par.indexOf("=");if(i<1) return;try{p[par.slice(0,i)]=decodeURIComponent(par.slice(i+1).replace(/\+/g," "));}catch(e){}});
+    return {v:"buscar",s:"buscar",q:(p.etiqueta||"").trim(),area:AREAS[p.area]?p.area:"todo",key:h};
+  }
   return {v:"404",s:"noticias",key:h};
 }
 
@@ -553,6 +643,7 @@ function vNota(r){
     compartir("nota-"+n.slug,n.titulo)+
     (n.foto?'<figure class="figura"><div class="marco">'+foto(n.foto,n.pie||n.titulo,"ninguno")+'</div>'+(n.pie?'<figcaption>'+esc(n.pie)+'</figcaption>':"")+'</figure>':"")+
     '<div class="cuerpo">'+cuerpoHTML(n.cuerpo)+'</div>'+
+    etiquetasHTML(n.etiquetas,[],true)+
     (n.muestra?'<div class="nota-muestra"><b>Contenido de muestra</b>Esta nota, su foto y su firma son ejemplos para el diseño. Sustitúyelos por la publicación real en contenido.js.</div>':"")+
     '</div>'+
     (otras.length?'<section class="mas" aria-labelledby="t-mas"><h2 class="rotulo" id="t-mas"><span class="punto"></span>Más noticias</h2><div class="tarjetas">'+otras.map(function(x){return tarjetaNoticia(x,"");}).join("")+'</div></section>':"")+
@@ -615,6 +706,7 @@ function vColumna(r){
     compartir("columna-"+c.slug,c.titulo)+
     (c.cita?'<blockquote class="cita-grande"><p>'+esc(c.cita)+'</p></blockquote>':"")+
     '<div class="cuerpo">'+cuerpoHTML(c.cuerpo,c.clave)+'</div>'+
+    etiquetasHTML(c.etiquetas,[],true)+
     '<p class="aviso-op">Las opiniones expresadas son responsabilidad de su autor y no representan la postura de La Voz del Bajío.</p>'+
     (c.muestra||a.muestra?'<div class="nota-muestra"><b>Contenido de muestra</b>Columnista, retrato y texto son ejemplos para el diseño. Sustitúyelos por la firma y la columna reales en contenido.js.</div>':"")+
     (mas.length?'<section class="mas"><h2 class="op-res" style="padding:0 0 4px"><span style="font-size:clamp(24px,3vw,32px)">Más de '+esc(a.nombre)+'</span></h2>'+mas.map(function(x){
@@ -683,12 +775,42 @@ function vSatira(r){
     '<div class="firma"><span>Por <strong>La Fe de Erratas</strong></span><span class="sep">·</span>'+fechaEl(e.fecha)+'</div>'+
     pieza(e,e.tipo==="errata"&&e.destacada?"Errata del día":"Errata")+
     (e.texto?'<div class="cuerpo"><p>'+esc(e.texto)+'</p></div>':"")+
+    etiquetasHTML(e.etiquetas,[],true)+
     '<div class="aviso-fe"><strong>Esto es sátira. No es noticia real.</strong>La Fe de Erratas es la sección de sátira política y humor de La Voz del Bajío. Si ves esta pieza circular como si fuera real, compártela con este aviso.</div>'+
     compartir("satira-"+e.slug,"[Sátira] "+e.titulo)+
     (e.muestra?'<div class="nota-muestra"><b>Contenido de muestra</b>Pieza de ejemplo para el diseño. Sustitúyela por la sátira real en contenido.js.</div>':"")+
     '</div>'+
     (otras.length?'<section class="mas"><h2 class="fe-rotulo"><span>Más erratas</span> <span class="mano">sigue leyendo</span></h2><div class="grid-fe">'+otras.map(tarjetaFe).join("")+'</div></section>':"")+
     '</article>';
+}
+function vBuscar(r){
+  var terminos=r.q.split(",").map(norm).filter(Boolean);
+  var lista=todas.filter(function(it){
+    if(r.area!=="todo"&&it.a!==r.area) return false;
+    var tags=(it.x.etiquetas||[]).map(norm);
+    return terminos.every(function(q){return tags.some(function(t){return t.indexOf(q)>-1;});});
+  }).sort(function(a,b){return porFecha(a.x,b.x);});
+  var donde=r.area==="todo"?"":" en "+AREAS[r.area];
+  var tit=r.q?"«"+r.q+"»":(r.area==="todo"?"Todas las publicaciones":AREAS[r.area]);
+  var html='<div class="wrap busqueda"><h1>'+esc(tit)+'</h1><p class="cuenta">'+lista.length+(lista.length===1?" publicación":" publicaciones")+(r.q?" con esta etiqueta":"")+esc(donde)+'</p>';
+  if(lista.length){
+    html+='<div class="res-lista">'+lista.map(function(it){
+      var x=it.x,href,img="",resumen="";
+      if(it.a==="noticias"){href="#nota-"+x.slug;img=x.foto;resumen=x.resumen;}
+      else if(it.a==="opinion"){href="#columna-"+x.slug;var au=autorDe(x.autor);img=au&&au.retrato;resumen=x.cita;}
+      else {href="#satira-"+x.slug;img=x.foto;resumen=x.texto||x.debeDecir;}
+      return '<article class="res-item'+(img?"":" sin-img")+'">'+
+        (img?'<a class="res-img" href="'+esc(href)+'" tabindex="-1" aria-hidden="true">'+foto(img,"","ninguno")+'</a>':"")+
+        '<div><div class="meta"><span class="res-area" data-a="'+it.a+'">'+esc(AREAS[it.a])+'</span><span class="sep">·</span>'+fechaEl(x.fecha)+muestra(x)+'</div>'+
+        '<h3><a href="'+esc(href)+'">'+esc(x.titulo)+'</a></h3>'+
+        (resumen?'<p class="res-resumen">'+esc(resumen)+'</p>':"")+
+        etiquetasHTML(x.etiquetas,terminos,false)+'</div></article>';
+    }).join("")+'</div>';
+  } else {
+    html+='<p class="vacio">'+(todas.length?"No encontramos publicaciones con esa etiqueta.":"Aún no hay publicaciones.")+'</p>';
+  }
+  if(populares.length) html+='<div class="populares"><h2 class="rotulo"><span class="punto"></span>Etiquetas más usadas</h2>'+etiquetasHTML(populares.slice(0,16),terminos,false)+'</div>';
+  return html+'</div>';
 }
 function v404(){
   return '<div class="wrap nada"><h1>No encontramos esta publicación</h1><p>Puede que el enlace haya cambiado o que la publicación ya no esté disponible.</p><a class="btn" href="#noticias">Ir a Noticias</a></div>';
@@ -710,10 +832,12 @@ function render(){
   else if(r.v==="opinion"){html=vOpinion(r);}
   else if(r.v==="columna"){html=vColumna(r);var c=buscar(columnas,r.slug);titulo=(c?c.titulo+" · Opinión":"No encontrada")+" · La Voz del Bajío";}
   else if(r.v==="erratas"){html=vErratas();titulo="La Fe de Erratas · Sátira · La Voz del Bajío";}
+  else if(r.v==="buscar"){html=vBuscar(r);titulo=(r.q?"«"+r.q+"» · Buscar":"Buscar")+" · La Voz del Bajío";}
   else if(r.v==="satira"){html=vSatira(r);var e=buscar(erratas,r.slug);titulo=(e?"[Sátira] "+e.titulo:"No encontrada")+" · La Fe de Erratas";}
   else html=v404();
   vista.innerHTML=html;
   document.title=titulo;
+  sincronizarBuscador(r);
   if(r.v==="opinion"){
     var sel=autorDe(r.autor)?r.autor:"";
     pintarOpinion(sel);
@@ -754,6 +878,28 @@ document.addEventListener("click",function(ev){
     try{navigator.clipboard.writeText(u).then(ok,falla);}catch(e){falla();}
   }
 });
+/* ---------- buscador ---------- */
+var formB=document.getElementById("form-buscar"),qB=document.getElementById("q-etiqueta");
+document.getElementById("lista-etiquetas").innerHTML=populares.map(function(t){return '<option value="'+esc(t)+'">';}).join("");
+function areaSel(){var b=formB.querySelector('.area[aria-pressed="true"]');return b?b.getAttribute("data-area"):"todo";}
+function marcarArea(a){Array.prototype.forEach.call(formB.querySelectorAll(".area"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-area")===a?"true":"false");});}
+function sincronizarBuscador(r){
+  if(r.v==="buscar"){qB.value=r.q;marcarArea(r.area);}
+  else{qB.value="";marcarArea("todo");}
+}
+function irBusqueda(){
+  var q=qB.value.trim(),a=areaSel();
+  var h="buscar?etiqueta="+encodeURIComponent(q)+(a!=="todo"?"&area="+a:"");
+  if(location.hash.slice(1)===h) render(); else location.hash=h;
+  qB.blur();
+}
+formB.addEventListener("submit",function(ev){ev.preventDefault();irBusqueda();});
+formB.addEventListener("click",function(ev){
+  var b=ev.target.closest&&ev.target.closest(".area"); if(!b) return;
+  marcarArea(b.getAttribute("data-area"));
+  if(ruta().v==="buscar"||qB.value.trim()) irBusqueda();
+});
+
 window.addEventListener("hashchange",render);
 render();
 })();
